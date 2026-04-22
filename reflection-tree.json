@@ -1,0 +1,58 @@
+[
+  { "id": "START", "type": "start", "text": "Good evening. Let’s reflect on your day." },
+
+  { "id": "Q1", "parentId": "START", "type": "question", "text": "How would you describe today?", "options": ["Productive", "Stressful", "Mixed", "Frustrating"] },
+
+  { "id": "D1", "parentId": "Q1", "type": "decision", "rules": [
+    { "if": ["Productive","Mixed"], "goTo": "Q2A" },
+    { "if": ["Stressful","Frustrating"], "goTo": "Q2B" }
+  ]},
+
+  { "id": "Q2A", "type": "question", "text": "What contributed most to things going well?", "options": ["My preparation","Team support","Luck","Adapting quickly"], "signal": "axis1:internal" },
+
+  { "id": "Q2B", "type": "question", "text": "When things went wrong, what was your instinct?", "options": ["Look for control","Wait for help","Feel stuck","Blame situation"], "signal": "axis1:external" },
+
+  { "id": "Q2A2", "parentId": "Q2A", "type": "question", "text": "What did you focus on?", "options": ["Next steps","Improvement","Coordination","Finishing fast"] },
+
+  { "id": "Q2B2", "parentId": "Q2B", "type": "question", "text": "How did you respond?", "options": ["Tried fixing","Waited","Got overwhelmed","Ignored it"] },
+
+  { "id": "Q2A3", "parentId": "Q2A2", "type": "question", "text": "What did you learn from what went well?", "options": ["Repeat it tomorrow", "Improve further", "Share with others", "Not sure yet"] },
+
+  { "id": "R1", "parentId": "Q2A3", "type": "reflection", "text": "You saw your role in outcomes. That’s agency.", "signal": "axis1:internal" },
+
+  { "id": "R2", "parentId": "Q2B2", "type": "reflection", "text": "It felt external, but even then you made choices. That’s where change starts.", "signal": "axis1:external" },
+
+  { "id": "B1A", "parentId": "R1", "type": "bridge", "text": "Now let’s look at what you gave today.", "target": "Q3" },
+  { "id": "B1B", "parentId": "R2", "type": "bridge", "text": "Let’s shift from what happened to what you contributed.", "target": "Q3" },
+
+  { "id": "Q3", "type": "question", "text": "Which moment stands out?", "options": ["Helped someone","Did my work","Felt unrecognized","Others didn’t perform"] },
+
+  { "id": "Q3_2", "parentId": "Q3", "type": "question", "text": "What was your mindset?", "options": ["Add value","Complete tasks","Deserve credit","Others should improve"] },
+
+  { "id": "Q3_3", "parentId": "Q3_2", "type": "question", "text": "What drove your effort?", "options": ["Impact","Responsibility","Recognition","Pressure"] },
+
+  { "id": "Q3_4", "parentId": "Q3_3", "type": "question", "text": "Who benefited most from your actions?", "options": ["Me", "My team", "A colleague", "Customer"] },
+
+  { "id": "R3", "parentId": "Q3_4", "type": "reflection", "text": "You leaned toward contribution. That builds trust and progress.", "signal": "axis2:contribution" },
+
+  { "id": "R4", "parentId": "Q3_4", "type": "reflection", "text": "It’s easy to notice what’s missing. Contribution shifts that balance.", "signal": "axis2:entitlement" },
+
+  { "id": "B2A", "parentId": "R3", "type": "bridge", "text": "Now let’s expand your perspective.", "target": "Q4" },
+  { "id": "B2B", "parentId": "R4", "type": "bridge", "text": "Let’s zoom out beyond your own experience.", "target": "Q4" },
+
+  { "id": "Q4", "type": "question", "text": "Who did you think about most?", "options": ["Myself","Team","Colleague","Customer"] },
+
+  { "id": "Q4_2", "parentId": "Q4", "type": "question", "text": "What mattered most?", "options": ["My stress","Team result","Helping others","Final impact"] },
+
+  { "id": "Q4_3", "parentId": "Q4_2", "type": "question", "text": "What guided your decisions?", "options": ["Comfort","Responsibility","Empathy","Outcome"] },
+
+  { "id": "Q4_4", "parentId": "Q4_3", "type": "question", "text": "Whose situation did you understand better today?", "options": ["My own", "Team’s", "Someone struggling", "End user/customer"] },
+
+  { "id": "R5", "parentId": "Q4_4", "type": "reflection", "text": "Your focus stayed inward. Expanding it may reduce pressure.", "signal": "axis3:self", "target": "SUMMARY" },
+
+  { "id": "R6", "parentId": "Q4_4", "type": "reflection", "text": "You thought beyond yourself. That creates meaning.", "signal": "axis3:altro", "target": "SUMMARY" },
+
+  { "id": "SUMMARY", "type": "summary", "text": "Today you reflected across control, contribution, and perspective. Awareness is the first step toward better decisions." },
+
+  { "id": "END", "parentId": "SUMMARY", "type": "end", "text": "See you tomorrow." }
+]
